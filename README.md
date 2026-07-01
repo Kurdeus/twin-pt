@@ -146,6 +146,9 @@ twin-pt/
 └── .env.example
 ```
 
+
+
+
 ## Notes & limitations
 
 - The model is only as good as your list: it needs a reasonable number of
@@ -155,6 +158,9 @@ twin-pt/
   happens `main.py` will automatically prompt you to log in again and
   refresh `session.pickle`.
 
+
+
+
 ## Security
 
 - No credentials are hardcoded anywhere in this repository. Client ID/secret
@@ -162,6 +168,12 @@ twin-pt/
   token is stored only in your local, gitignored `session.pickle`.
 - If you ever accidentally commit `.env` or `session.pickle`, revoke access
   at <https://anilist.co/settings/apps> and rotate your client secret.
+
+
+## Let's be friends!
+
+If you enjoy this project, feel free to check out my AniList profile and add me as a friend or follow my activity:  
+[https://anilist.co/user/Shahabadin/](https://anilist.co/user/Shahabadin/)
 
 ## License
 
