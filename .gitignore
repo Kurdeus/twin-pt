@@ -1,0 +1,25 @@
+# Secrets & generated auth state - never commit these
+.env
+anime_data.json
+anime_model.pt
+session.pickle
+
+
+
+
+
+
+# Python
+.venv
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Editors / OS
+.vscode
+.idea/
+*.iml
+.DS_Store
+logs.txt
