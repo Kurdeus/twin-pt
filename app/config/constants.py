@@ -19,7 +19,7 @@ OAUTH_TIMEOUT_SECONDS = 300  # 5 minutes to complete login in the browser
 
 # ── Local file paths ─────────────────────────────────────────────────────
 DATA_PATH = "anime_data.json"
-MODEL_PATH = "anime_model.pt"
+MODEL_PATH = "anime_model.joblib"
 SESSION_PATH = "session.pickle"
 
 # ── Default request headers (no secrets - auth is added per-session) ────
@@ -41,44 +41,21 @@ query {
 }
 """
 
-MEDIA_QUERY = """
-query ($id: Int) {
-  Media(id: $id, type: ANIME) {
-    id
-    title { userPreferred }
-    genres
-    tags { name rank }
-    averageScore
-    popularity
-    episodes
-    format
-    status
-  }
-}
+MEDIA_FIELDS = """
+  id title { userPreferred } coverImage { large color } genres tags { name rank }
+  averageScore popularity episodes format status source seasonYear
+  studios(isMain: true) { nodes { name } }
+  relations { edges { relationType node { id } } }
 """
 
-TRAIN_QUERY = """
-query ($page: Int, $type: MediaType = ANIME, $onList: Boolean = true) {
-  Page(page: $page, perPage: 50) {
-    pageInfo {
-      hasNextPage
-    }
-    media(type: $type, onList: $onList, sort: [POPULARITY_DESC, SCORE_DESC]) {
-      id
-      title {
-        userPreferred
-      }
-      genres
-      tags {
-        name
-        rank
-      }
-      mediaListEntry {
-        status
-        score
-        repeat
-      }
-    }
-  }
-}
-"""
+MEDIA_QUERY = "query ($id: Int) { Media(id: $id, type: ANIME) {" + MEDIA_FIELDS + "} }"
+
+LIST_QUERY = """query ($user: Int) { MediaListCollection(userId: $user, type: ANIME) { lists { entries {
+  status repeat score(format: POINT_10_DECIMAL) media {""" + MEDIA_FIELDS + "} } } } }"
+
+SEARCH_QUERY = """query ($page: Int, $search: String, $genre_in: [String], $tag_in: [String],
+  $seasonYear: Int, $season: MediaSeason, $format_in: [MediaFormat], $averageScore_greater: Int, $sort: [MediaSort]) {
+  Page(page: $page, perPage: 50) { pageInfo { hasNextPage }
+    media(type: ANIME, isAdult: false, search: $search, genre_in: $genre_in, tag_in: $tag_in,
+      seasonYear: $seasonYear, season: $season, format_in: $format_in,
+      averageScore_greater: $averageScore_greater, sort: $sort) {""" + MEDIA_FIELDS + "} } }"

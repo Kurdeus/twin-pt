@@ -1,25 +1,19 @@
-# Secrets & generated auth state - never commit these
+# Secrets and personal data - never commit
 .env
-anime_data.json
-anime_model.pt
 session.pickle
-
-
-
-
-
+anime_data.json
+anime_model.joblib
+anime_model.pt
 
 # Python
-.venv
+.venv/
 __pycache__/
 *.pyc
-*.egg-info/
-build/
-dist/
+.pytest_cache/
+.ruff_cache/
 
 # Editors / OS
-.vscode
+.vscode/
 .idea/
-*.iml
 .DS_Store
 logs.txt

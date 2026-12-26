@@ -47,7 +47,7 @@ def print_result(r: Dict) -> None:
     print(thin)
 
     print("  SCORE BREAKDOWN")
-    print(f"    Neural network output  :  {r['nn_score']:>5.2f} / 10")
+    print(f"    Model output            :  {r['nn_score']:>5.2f} / 10")
     print(f"    Final predicted score  :  {r['predicted_score']:>5.1f} / 10")
 
     print(thin)
@@ -67,3 +67,14 @@ def print_result(r: Dict) -> None:
     )
     print(f"  Confidence       :  {conf_label} ({conf:.0f}% of tags/genres seen before)")
     print(f"\n{div}\n")
+
+
+def print_ranking(ranked: list, mae: float) -> None:
+    if not ranked:
+        print("No unseen anime matched these filters.")
+        return
+    for i, (a, score) in enumerate(ranked, 1):
+        site = f"{a['AVG_SCORE']}%" if a.get("AVG_SCORE") else "-"
+        print(f"{i:>3}. {a['TITLE']}")
+        print(f"     you: {score:.1f}/10   site: {site}   https://anilist.co/anime/{a['ID']}")
+    print(f"\n{len(ranked)} unseen anime. Average model error: +-{mae:.2f}")
